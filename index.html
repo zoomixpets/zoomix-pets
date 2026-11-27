@@ -59,7 +59,7 @@ list.onclick=e=>{const i=e.target.dataset.i;if(!i)return;cur=P.find(p=>p.id==i);
 document.getElementById("x").onclick=()=>dlg.close();
 document.getElementById("f").onsubmit=async e=>{e.preventDefault();const d=new FormData(e.target),sb=document.getElementById("sb"),msg=document.getElementById("msg");
 const q=Math.max(1,parseInt(d.get("q"))||1),it=cur.pr*q,dl=it>=500?0:50;
-const body={name:d.get("n"),phone:d.get("p"),area:d.get("g"),address:d.get("a"),payment:d.get("m"),items:[{id:"AK"+cur.id,name:cur.n,size:d.get("z"),qty:q,price:cur.pr}],itemsTotal:it,delivery:dl,total:it+dl,notes:"",website:d.get("website")||""};
+const body={name:d.get("n"),phone:d.get("p"),area:d.get("g"),address:d.get("a"),payment:d.get("m"),items:[{id:cur.id,name:cur.n,size:d.get("z"),qty:q,price:cur.pr}],itemsTotal:it,delivery:dl,total:it+dl,notes:"",website:d.get("website")||""};
 sb.disabled=true;msg.style.color="";msg.textContent="جاري الإرسال...";
 try{const r=await fetch(CFG.api,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)});const j=await r.json();if(!j.ok)throw 0;
 window.__done=1;e.target.innerHTML='<h3>تم إرسال طلبك ✅</h3><p>تم إرسال طلبك للمودريتور، وهيتواصل معاك لتأكيد الطلب.</p><div class="row"><button type="button" onclick="location.reload()">تمام</button></div>'}
